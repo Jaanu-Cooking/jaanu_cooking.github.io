@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Jaanu Cooking</title>
+<meta name="claude:search" content="Jaanu Cooking order page for homemade ladoos, makhana snacks and namkeen. Choose packs, see the total and send the order on WhatsApp.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Mukta:wght@400;600&display=swap">
+<style>
+/* layout: header, category tabs, ruled price list, fixed order bar */
+:root{--bg:#fbf7f2;--card:#fff;--fg:#2b1b22;--mute:#6f5a63;--line:#e6d9d3;--accent:#8a1f4d;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1318;--card:#281b21;--fg:#f4e9ec;--mute:#bda6af;--line:#43303a;--accent:#f0a0c0;--on:#2b0f1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1318;--card:#281b21;--fg:#f4e9ec;--mute:#bda6af;--line:#43303a;--accent:#f0a0c0;--on:#2b0f1c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Mukta,system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;text-wrap:balance}h1{margin:0;color:var(--accent);font-size:2rem}h2{margin:28px 0 4px}
+p{margin:0}.mute{color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button,.btn{font:600 1rem Mukta,system-ui,sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:6px 14px;cursor:pointer;text-decoration:none;min-height:40px}
+.solid,button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.item{display:flex;gap:12px;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
+.item>div:first-child{min-width:0}.name{font-weight:600}.badge{font-size:.75rem;color:var(--accent);border:1px solid;border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.side{text-align:right;flex:none;width:112px;font-variant-numeric:tabular-nums}
+.step{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px}.step button{min-width:40px;padding:4px}
+#order{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+textarea,input{width:100%;box-sizing:border-box;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;margin:4px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-block:8px}
+#bar{position:sticky;bottom:0;background:var(--accent);color:var(--on);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;margin-top:16px}
+#bar button{border-color:var(--on);color:var(--on)}
+</style>
+<main>
+<h1>Jaanu Cooking</h1>
+<p class="mute">Homemade sweets, snacks and namkeen. Pick your packs and send the order on WhatsApp.</p>
+<nav id="tabs" aria-label="Categories"></nav>
+<div id="list"></div>
+<section id="order">
+<h2 style="margin-top:0">Your order</h2>
+<p id="summary" style="white-space:pre-line">Nothing added yet.</p>
+<label for="nm">Your name</label><input id="nm" autocomplete="name">
+<label for="ad">Delivery address</label><textarea id="ad" rows="3" autocomplete="street-address"></textarea>
+<div class="row"><a id="wa" class="btn solid" target="_blank" rel="noopener">Order on WhatsApp</a><button id="copy">Copy order</button></div>
+<p class="mute" id="note">WhatsApp number: <span style="user-select:all">+91 98276 79527</span>. Your order goes only after you press send in WhatsApp.</p>
+</section>
+<div id="bar" hidden><span id="tot"></span><button id="go">View order</button></div>
+</main>
+<script>
+const D={"Sweets": [["Dates Dryfruit Ladoo (Zero Sugar)", "500 g", 500, "Energy-rich ladoos made with premium dates, crunchy dry fruits, wholesome seeds and pure desi ghee, with guarantee of no added sugar.", "Bestseller"], ["Besan Ladoo (Desi Ghee)", "500 g", 300, "Traditional homemade besan ladoos roasted in pure desi ghee and enriched with crunchy dry fruits.", ""], ["Jaggery Sesame Ladoo", "500 g", 250, "Wholesome homemade ladoos made with roasted sesame seeds and natural jaggery for a delicious traditional softness and crunch of sesame.", ""], ["Udad Dal Gond Ladoo (Desi Ghee)", "500 g", 500, "Nutritious traditional ladoos made with roasted urad dal, edible Indian energy powerhouse gond and pure desi ghee.", ""], ["Besan Chakki", "500 g", 300, "Rich and delicious traditional besan sweet, slow-roasted in desi ghee for an authentic homemade taste.", ""], ["Ragi Dryfruit Ladoo", "500 g", 400, "Made with wholesome millet ragi blended with nutritious dry fruits and natural goodness in every bite.", "New"], ["Atta Dryfruit Ladoo (Punjabi Pinni)", "500 g", 500, "Authentic Punjabi-style pinnis made with roasted wheat flour, premium dry fruits and pure desi ghee.", "Bestseller"]], "Snacks": [["Salt & Pepper Makhana", "100 g", 200, "Crunchy roasted makhana seasoned with classic salt and pepper for a light, tasty and guilt-free snack.", ""], ["Peri Peri Makhana", "100 g", 200, "Crispy roasted makhana tossed in a zesty peri peri seasoning for a spicy, flavourful munch.", ""], ["Pudina Makhana", "100 g", 200, "Light and crunchy roasted makhana coated with refreshing mint seasoning for a burst of tangy flavour.", ""], ["Kaju Makhana (Desi Ghee)", "200 g", 350, "Premium makhana and cashews roasted in pure desi ghee for a rich, crunchy and wholesome treat.", "New"]], "Namkeen": [["Poha Namkeen", "500 g", 200, "Light and crispy homemade poha namkeen tossed with aromatic homemade spices with no added color for a perfect tea-time crunch.", "Bestseller"], ["Makkai Namkeen", "500 g", 200, "Crunchy corn and peanut namkeen seasoned with traditional spices for a delicious and satisfying snack.", ""], ["Makhana Seeds Mix Namkeen", "200 g", 400, "A wholesome crunchy mix of roasted makhana and nutritious seeds, lightly seasoned with homemade spices for guilt-free munching.", ""], ["Papad Namkeen", "250 g", 100, "Crispy homemade papad bites tossed with flavourful khatta meetha spices for a delightful traditional snack.", ""], ["Ratlami Sev", "500 g", 280, "Ratlami sev, homemade with aromatic spices and a bold, crunchy flavour.", "Bestseller"], ["Lahsuni Ratlami Sev (Garlic)", "500 g", 280, "Crispy ratlami sev infused with bold garlic flavour and traditional spices for a deliciously spicy bite.", ""], ["Danthal Ratlami Sev (Laung and Crispy)", "500 g", 280, "Extra-crispy ratlami sev with the distinctive warmth of cloves (laung) and a rich, traditional spicy flavour.", ""]]},q={};let cat="All";
+const $=i=>document.getElementById(i),key=(c,i)=>c+i;
+function text(){let l=[],t=0;for(const c in D)D[c].forEach((x,i)=>{const n=q[key(c,i)];if(n){l.push(`${n} x ${x[0]} (${x[1]}) = ₹${n*x[2]}`);t+=n*x[2]}});return{l,t}}
+function sum(){const{l,t}=text(),n=Object.values(q).reduce((a,b)=>a+b,0);
+$("summary").textContent=l.length?l.join("\n")+`\nItems total: ₹${t}`:"Nothing added yet.";
+$("bar").hidden=!n;$("tot").textContent=`${n} pack${n>1?"s":""} · ₹${t}`;
+const m=`Hello Jaanu Cooking, I would like to order:\n${l.join("\n")}\nItems total: ₹${t}\nName: ${$("nm").value}\nAddress: ${$("ad").value}`;
+if(l.length)$("wa").href="https://wa.me/919827679527?text="+encodeURIComponent(m);else $("wa").removeAttribute("href");
+$("wa").style.opacity=l.length?1:.5;$("copy").disabled=!l.length;return m}
+function draw(){$("tabs").innerHTML=["All",...Object.keys(D)].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join("");
+$("list").innerHTML=Object.keys(D).filter(c=>cat=="All"||c==cat).map(c=>`<h2>${c}</h2>`+D[c].map((x,i)=>{const k=key(c,i),n=q[k]||0;return`<div class="item"><div><p class="name">${x[0]}${x[4]?`<span class="badge">${x[4]}</span>`:""}</p><p class="mute">${x[3]}</p></div><div class="side"><p><b>₹${x[2]}</b><br><span class="mute">${x[1]}</span></p><div class="step">${n?`<button data-k="${k}" data-d="-1" aria-label="Remove one ${x[0]}">−</button><b>${n}</b><button data-k="${k}" data-d="1" aria-label="Add one ${x[0]}">+</button>`:`<button data-k="${k}" data-d="1" aria-label="Add ${x[0]}">Add</button>`}</div></div></div>`}).join("")).join("");sum()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.c){cat=b.dataset.c;draw()}else if(b.dataset.k){const k=b.dataset.k;q[k]=(q[k]||0)+ +b.dataset.d;if(!q[k])delete q[k];draw();document.querySelector(`[data-k="${k}"][data-d="1"]`)?.focus()}
+else if(b.id=="go")$("order").scrollIntoView({behavior:"smooth"});
+else if(b.id=="copy"){const m=sum();const fail=()=>{$("note").textContent=m};navigator.clipboard?navigator.clipboard.writeText(m).then(()=>b.textContent="Copied",fail):fail()}});
+$("nm").oninput=$("ad").oninput=sum;draw();
+</script>
