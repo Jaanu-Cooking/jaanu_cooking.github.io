@@ -1,64 +1,255 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Jaanu Cooking</title>
-<meta name="claude:search" content="Jaanu Cooking order page for homemade ladoos, makhana snacks and namkeen. Choose packs, see the total and send the order on WhatsApp.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Mukta:wght@400;600&display=swap">
+<title>Jaanu Cooking | Homemade Sweets, Namkeen &amp; Snacks</title>
+<meta name="description" content="Freshly made to order homemade sweets, namkeen and snacks. Flat prices, no extra GST. Order on WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mukta:wght@400;600;700&display=swap">
 <style>
-/* layout: header, category tabs, ruled price list, fixed order bar */
-:root{--bg:#fbf7f2;--card:#fff;--fg:#2b1b22;--mute:#6f5a63;--line:#e6d9d3;--accent:#8a1f4d;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1318;--card:#281b21;--fg:#f4e9ec;--mute:#bda6af;--line:#43303a;--accent:#f0a0c0;--on:#2b0f1c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1d1318;--card:#281b21;--fg:#f4e9ec;--mute:#bda6af;--line:#43303a;--accent:#f0a0c0;--on:#2b0f1c;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.5 Mukta,system-ui,sans-serif}
-main{max-width:680px;margin:auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;text-wrap:balance}h1{margin:0;color:var(--accent);font-size:2rem}h2{margin:28px 0 4px}
-p{margin:0}.mute{color:var(--mute)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-button,.btn{font:600 1rem Mukta,system-ui,sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:6px 14px;cursor:pointer;text-decoration:none;min-height:40px}
-.solid,button[aria-pressed=true]{background:var(--accent);color:var(--on)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.item{display:flex;gap:12px;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
-.item>div:first-child{min-width:0}.name{font-weight:600}.badge{font-size:.75rem;color:var(--accent);border:1px solid;border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
-.side{text-align:right;flex:none;width:112px;font-variant-numeric:tabular-nums}
-.step{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px}.step button{min-width:40px;padding:4px}
-#order{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
-textarea,input{width:100%;box-sizing:border-box;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;margin:4px 0 10px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-block:8px}
-#bar{position:sticky;bottom:0;background:var(--accent);color:var(--on);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;margin-top:16px}
-#bar button{border-color:var(--on);color:var(--on)}
+:root{--maroon:#6d0d0f;--gold:#ffcf03;--white:#fff;--cream:#ffebc8;--ink:#3a1a12}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font:16px/1.5 Mukta,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--maroon);line-height:1.2;margin:0}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+.top{background:var(--maroon);color:var(--gold);text-align:center;font-weight:600;font-size:.85rem;padding:7px 12px}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 12px #6d0d0f1a}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding-block:10px}
+.brand{font:700 1.2rem Fraunces,Georgia,serif;color:var(--maroon);text-decoration:none}
+nav{display:flex;gap:18px;order:3;width:100%;justify-content:center}
+nav button{background:none;border:0;padding:4px;color:var(--maroon);font:600 1rem Mukta,sans-serif;cursor:pointer}
+@media(min-width:720px){nav{order:0;width:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;font:700 1rem Mukta,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--maroon)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--maroon)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #c28a00;outline-offset:2px}
+.badge{background:var(--gold);color:var(--maroon);font-weight:700;border-radius:999px;padding:1px 10px;font-size:.8rem}
+.hero{background:radial-gradient(circle at 85% 10%,#ffcf0366,transparent 45%),var(--cream);text-align:center;padding:56px 0 64px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:17ch;margin:14px auto}
+.hero p{max-width:52ch;margin:0 auto 24px}
+.fssai{display:inline-block;background:#fff;border:2px solid var(--gold);border-radius:999px;padding:4px 14px;color:var(--maroon);font-weight:700;font-size:.85rem}
+section.pad{padding-block:44px}
+.center{text-align:center}
+.ranges{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px}
+.range{background:#fff;border:2px solid var(--cream);border-radius:20px;padding:24px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.range:hover{border-color:var(--gold)}
+.range b{display:block;font:700 1.5rem Fraunces,Georgia,serif;color:var(--maroon)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:18px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:999px;padding:6px 16px;font:600 .95rem Mukta,sans-serif;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--maroon);color:var(--gold)}
+input,textarea{font:inherit;border:2px solid #e8cf9d;border-radius:12px;padding:9px 14px;background:#fff;color:var(--ink);width:100%}
+#search{max-width:320px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #6d0d0f14;display:flex;flex-direction:column}
+.photo{position:relative;aspect-ratio:1;background:var(--cream);display:grid;place-items:center;color:var(--maroon);font:600 1.1rem Fraunces,Georgia,serif;text-align:center;padding:16px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .badge{position:absolute;top:10px;left:10px;z-index:1}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:1.1rem}.body p{margin:0;font-size:.92rem;color:#3a1a12}
+.price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline}
+.price strong{font-size:1.35rem;color:var(--maroon)}
+.step{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--maroon);border-radius:999px;min-height:44px;font-weight:700}
+.step button{background:none;border:0;font-size:1.4rem;color:var(--maroon);width:52px;cursor:pointer}
+.state{text-align:center;padding:40px 16px}
+.spin{width:38px;height:38px;border:4px solid var(--cream);border-top-color:var(--maroon);border-radius:50%;margin:0 auto 10px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.trust{background:var(--maroon);color:#fff;padding-block:28px}
+.trust ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.trust li{border:1px solid var(--gold);border-radius:999px;padding:6px 16px;font-weight:600}
+footer{background:var(--maroon);color:#fff;text-align:center;padding:28px 16px;border-top:2px solid var(--gold)}footer h3{color:#fff}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:0;color:var(--ink)}
+dialog::backdrop{background:#0007}
+.drawer{display:flex;flex-direction:column;height:100%}
+.drawer>div{padding:14px 16px}
+.head,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lines{flex:1;overflow:auto;min-height:120px}
+.line{border-bottom:1px solid var(--cream);padding:10px 0}.line .step{width:120px;flex:none}.line .step button{width:38px}
+.foot{background:var(--cream);display:grid;gap:8px}
 </style>
-<main>
-<h1>Jaanu Cooking</h1>
-<p class="mute">Homemade sweets, snacks and namkeen. Pick your packs and send the order on WhatsApp.</p>
-<nav id="tabs" aria-label="Categories"></nav>
-<div id="list"></div>
-<section id="order">
-<h2 style="margin-top:0">Your order</h2>
-<p id="summary" style="white-space:pre-line">Nothing added yet.</p>
-<label for="nm">Your name</label><input id="nm" autocomplete="name">
-<label for="ad">Delivery address</label><textarea id="ad" rows="3" autocomplete="street-address"></textarea>
-<div class="row"><a id="wa" class="btn solid" target="_blank" rel="noopener">Order on WhatsApp</a><button id="copy">Copy order</button></div>
-<p class="mute" id="note">WhatsApp number: <span style="user-select:all">+91 98276 79527</span>. Your order goes only after you press send in WhatsApp.</p>
-</section>
-<div id="bar" hidden><span id="tot"></span><button id="go">View order</button></div>
+</head>
+<body>
+<div class="top">Freshly Made to Order • Flat Prices (No Extra GST) • Pan-India Delivery</div>
+<header><div class="wrap">
+  <a class="brand" href="#home">Jaanu Cooking</a>
+  <nav aria-label="Ranges"><button data-go="Sweets">Sweets</button><button data-go="Namkeen">Namkeen</button><button data-go="Snacks">Snacks</button></nav>
+  <button class="btn" id="open">Order Bag <span class="badge" id="count">0</span></button>
+</div></header>
+<main id="home">
+  <div class="hero"><div class="wrap">
+    <span class="fssai">FSSAI Licensed</span>
+    <h1>Ghar ka swaad, made fresh for you</h1>
+    <p>Homemade ladoos, crunchy namkeen and roasted makhana, prepared in small batches after you order.</p>
+    <a class="btn" href="#menu">Explore Menu</a>
+    <p style="margin:14px auto 0;font-weight:700">Flat Prices • No Extra GST</p>
+  </div></div>
+  <section class="pad wrap center">
+    <h2>Explore Our 3 Ranges</h2>
+    <div class="ranges">
+      <button class="range" data-go="Sweets"><b>Sweets</b>Ladoos, pinni and chakki</button>
+      <button class="range" data-go="Namkeen"><b>Namkeen</b>Sev, poha and tea-time mixes</button>
+      <button class="range" data-go="Snacks"><b>Snacks</b>Roasted makhana in many flavours</button>
+    </div>
+  </section>
+  <section class="pad wrap" id="menu">
+    <h2>Our Menu</h2>
+    <div>Flat Prices • No Extra GST</div>
+    <div class="tools"><div class="pills" id="pills"></div><input id="search" type="search" placeholder="Search the menu" aria-label="Search the menu"></div>
+    <div class="state" id="state" role="status"></div>
+    <div class="grid" id="grid"></div>
+  </section>
 </main>
+<div class="trust"><ul class="wrap">
+  <li>Homemade in Small Batches</li><li>Only Made to Order</li><li>FSSAI Licensed</li><li>Customisable</li><li>Pan-India Shipping</li>
+</ul></div>
+<footer><h3>Jaanu Cooking</h3><p>Flat Prices • No Extra GST</p><a class="btn gold" href="https://wa.me/919827679527" target="_blank" rel="noopener">Chat / Order on WhatsApp</a></footer>
+
+<dialog id="bag" aria-label="Order Bag"><div class="drawer">
+  <div class="head"><h2>Order Bag</h2><button class="btn alt" id="close">Close</button></div>
+  <div id="lines"></div>
+  <div class="foot">
+    <div class="line" style="border:0;padding:0"><b>Items total</b><b id="total">₹0</b></div>
+    <input id="nm" placeholder="Your name (optional)" autocomplete="name" aria-label="Your name">
+    <textarea id="ad" rows="2" placeholder="Delivery address with PIN code (optional)" autocomplete="street-address" aria-label="Delivery address"></textarea>
+    <button class="btn" id="confirm">Confirm Order on WhatsApp</button>
+    <small>Your order is sent only after you press send in WhatsApp.</small>
+  </div>
+</div></dialog>
+
 <script>
-const D={"Sweets": [["Dates Dryfruit Ladoo (Zero Sugar)", "500 g", 500, "Energy-rich ladoos made with premium dates, crunchy dry fruits, wholesome seeds and pure desi ghee, with guarantee of no added sugar.", "Bestseller"], ["Besan Ladoo (Desi Ghee)", "500 g", 300, "Traditional homemade besan ladoos roasted in pure desi ghee and enriched with crunchy dry fruits.", ""], ["Jaggery Sesame Ladoo", "500 g", 250, "Wholesome homemade ladoos made with roasted sesame seeds and natural jaggery for a delicious traditional softness and crunch of sesame.", ""], ["Udad Dal Gond Ladoo (Desi Ghee)", "500 g", 500, "Nutritious traditional ladoos made with roasted urad dal, edible Indian energy powerhouse gond and pure desi ghee.", ""], ["Besan Chakki", "500 g", 300, "Rich and delicious traditional besan sweet, slow-roasted in desi ghee for an authentic homemade taste.", ""], ["Ragi Dryfruit Ladoo", "500 g", 400, "Made with wholesome millet ragi blended with nutritious dry fruits and natural goodness in every bite.", "New"], ["Atta Dryfruit Ladoo (Punjabi Pinni)", "500 g", 500, "Authentic Punjabi-style pinnis made with roasted wheat flour, premium dry fruits and pure desi ghee.", "Bestseller"]], "Snacks": [["Salt & Pepper Makhana", "100 g", 200, "Crunchy roasted makhana seasoned with classic salt and pepper for a light, tasty and guilt-free snack.", ""], ["Peri Peri Makhana", "100 g", 200, "Crispy roasted makhana tossed in a zesty peri peri seasoning for a spicy, flavourful munch.", ""], ["Pudina Makhana", "100 g", 200, "Light and crunchy roasted makhana coated with refreshing mint seasoning for a burst of tangy flavour.", ""], ["Kaju Makhana (Desi Ghee)", "200 g", 350, "Premium makhana and cashews roasted in pure desi ghee for a rich, crunchy and wholesome treat.", "New"]], "Namkeen": [["Poha Namkeen", "500 g", 200, "Light and crispy homemade poha namkeen tossed with aromatic homemade spices with no added color for a perfect tea-time crunch.", "Bestseller"], ["Makkai Namkeen", "500 g", 200, "Crunchy corn and peanut namkeen seasoned with traditional spices for a delicious and satisfying snack.", ""], ["Makhana Seeds Mix Namkeen", "200 g", 400, "A wholesome crunchy mix of roasted makhana and nutritious seeds, lightly seasoned with homemade spices for guilt-free munching.", ""], ["Papad Namkeen", "250 g", 100, "Crispy homemade papad bites tossed with flavourful khatta meetha spices for a delightful traditional snack.", ""], ["Ratlami Sev", "500 g", 280, "Ratlami sev, homemade with aromatic spices and a bold, crunchy flavour.", "Bestseller"], ["Lahsuni Ratlami Sev (Garlic)", "500 g", 280, "Crispy ratlami sev infused with bold garlic flavour and traditional spices for a deliciously spicy bite.", ""], ["Danthal Ratlami Sev (Laung and Crispy)", "500 g", 280, "Extra-crispy ratlami sev with the distinctive warmth of cloves (laung) and a rich, traditional spicy flavour.", ""]]},q={};let cat="All";
-const $=i=>document.getElementById(i),key=(c,i)=>c+i;
-function text(){let l=[],t=0;for(const c in D)D[c].forEach((x,i)=>{const n=q[key(c,i)];if(n){l.push(`${n} x ${x[0]} (${x[1]}) = ₹${n*x[2]}`);t+=n*x[2]}});return{l,t}}
-function sum(){const{l,t}=text(),n=Object.values(q).reduce((a,b)=>a+b,0);
-$("summary").textContent=l.length?l.join("\n")+`\nItems total: ₹${t}`:"Nothing added yet.";
-$("bar").hidden=!n;$("tot").textContent=`${n} pack${n>1?"s":""} · ₹${t}`;
-const m=`Hello Jaanu Cooking, I would like to order:\n${l.join("\n")}\nItems total: ₹${t}\nName: ${$("nm").value}\nAddress: ${$("ad").value}`;
-if(l.length)$("wa").href="https://wa.me/919827679527?text="+encodeURIComponent(m);else $("wa").removeAttribute("href");
-$("wa").style.opacity=l.length?1:.5;$("copy").disabled=!l.length;return m}
-function draw(){$("tabs").innerHTML=["All",...Object.keys(D)].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join("");
-$("list").innerHTML=Object.keys(D).filter(c=>cat=="All"||c==cat).map(c=>`<h2>${c}</h2>`+D[c].map((x,i)=>{const k=key(c,i),n=q[k]||0;return`<div class="item"><div><p class="name">${x[0]}${x[4]?`<span class="badge">${x[4]}</span>`:""}</p><p class="mute">${x[3]}</p></div><div class="side"><p><b>₹${x[2]}</b><br><span class="mute">${x[1]}</span></p><div class="step">${n?`<button data-k="${k}" data-d="-1" aria-label="Remove one ${x[0]}">−</button><b>${n}</b><button data-k="${k}" data-d="1" aria-label="Add one ${x[0]}">+</button>`:`<button data-k="${k}" data-d="1" aria-label="Add ${x[0]}">Add</button>`}</div></div></div>`}).join("")).join("");sum()}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-if(b.dataset.c){cat=b.dataset.c;draw()}else if(b.dataset.k){const k=b.dataset.k;q[k]=(q[k]||0)+ +b.dataset.d;if(!q[k])delete q[k];draw();document.querySelector(`[data-k="${k}"][data-d="1"]`)?.focus()}
-else if(b.id=="go")$("order").scrollIntoView({behavior:"smooth"});
-else if(b.id=="copy"){const m=sum();const fail=()=>{$("note").textContent=m};navigator.clipboard?navigator.clipboard.writeText(m).then(()=>b.textContent="Copied",fail):fail()}});
-$("nm").oninput=$("ad").oninput=sum;draw();
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkeietNHGUBSWS7g2PmyBsInU_X4ZKnl99IlTO-8DHL5KKVDMFiPhR_FLCubgI3OzTf1ma1Ze01aX1/pub?output=csv";
+const PHONE = "919827679527";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let items = [], range = "All", bag = {};
+try { bag = JSON.parse(localStorage.getItem("jaanuBag")) || {}; } catch (e) {}
+
+// Handles quoted commas, doubled quotes and line breaks inside cells
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  row.push(cell); rows.push(row);
+  return rows;
+}
+
+function toItems(text) {
+  const [head, ...rows] = parseCSV(text);
+  const keys = head.map(h => h.toLowerCase().replace(/[^a-z]/g, ""));
+  const col = (...names) => keys.findIndex(k => names.includes(k));
+  const c = { name: col("name", "itemname"), range: col("range", "category"), pack: col("packsize", "quantity"), price: col("price"),
+    desc: col("description"), img: col("imagefile"), badge: col("badge") };
+  if (c.name < 0 || c.price < 0 || c.range < 0) throw new Error("Missing columns");
+  return rows.map(r => {
+    const get = i => i < 0 ? "" : (r[i] || "").trim();
+    const desc = get(c.desc).replace(/original (crispy )?GI-tag /i, (m, x) => x ? "Crispy " : "").replace(/GI-tag /gi, "");
+    return { name: get(c.name), range: get(c.range), pack: get(c.pack).replace(/(\d)(gm|g|kg)$/i, "$1 $2"),
+      price: Number(get(c.price).replace(/[^\d.]/g, "")), desc: desc.charAt(0).toUpperCase() + desc.slice(1),
+      img: get(c.img), badge: get(c.badge) };
+  }).filter(p => p.name)
+    .sort((a, b) => !!b.badge - !!a.badge);
+}
+
+// If a photo is missing, try other common extensions before showing the placeholder
+function nextPhoto(img) {
+  const base = img.dataset.file.replace(/\.(webp|jpe?g|png)$/i, "");
+  const tries = ["jpg", "jpeg", "png", "WEBP", "JPG", "PNG"];
+  const n = Number(img.dataset.n || 0);
+  if (n < tries.length) { img.dataset.n = n + 1; img.src = "./" + encodeURIComponent(base + "." + tries[n]); }
+  else { console.warn("Image not found:", img.dataset.file); img.remove(); }
+}
+const idOf = p => p.name + "|" + p.pack;
+const chosen = () => items.filter(p => bag[idOf(p)] > 0);
+const stepper = p => `<div class="step"><button data-id="${esc(idOf(p))}" data-d="-1" aria-label="Remove one ${esc(p.name)}">−</button><span>${bag[idOf(p)]}</span><button data-id="${esc(idOf(p))}" data-d="1" aria-label="Add one ${esc(p.name)}">+</button></div>`;
+
+function message(list) {
+  const lines = list.map(([p, n], i) => `${i + 1}. ${p.name} (${p.pack}) x ${n} = ₹${p.price * n}`);
+  const total = list.reduce((t, [p, n]) => t + p.price * n, 0);
+  let m = `Hello Jaanu Cooking! I would like to order:\n\n${lines.join("\n")}\n\n*Items total: ₹${total}* (no extra GST)`;
+  if ($("nm").value.trim()) m += `\nName: ${$("nm").value.trim()}`;
+  if ($("ad").value.trim()) m += `\nAddress: ${$("ad").value.trim()}`;
+  return m + "\n\nPlease confirm delivery charges and dispatch date.";
+}
+const send = list => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message(list))}`, "_blank");
+
+function renderGrid() {
+  const q = $("search").value.trim().toLowerCase();
+  $("pills").innerHTML = ["All", "Sweets", "Namkeen", "Snacks"].map(r => `<button class="pill" data-range="${r}" aria-pressed="${r === range}">${r}</button>`).join("");
+  if (!items.length) return;
+  const list = items.filter(p => (range === "All" || p.range.toLowerCase() === range.toLowerCase()) && (p.name + " " + p.desc).toLowerCase().includes(q));
+  $("state").hidden = !!list.length;
+  $("state").textContent = "No items match your search.";
+  $("grid").innerHTML = list.map(p => {
+    const file = p.img && (/\.(webp|jpe?g|png)$/i.test(p.img) ? p.img : p.img + ".webp");
+    return `<article class="card"><div class="photo">${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}<span>${esc(p.name)}</span>${file ? `<img src="./${encodeURIComponent(file)}" alt="${esc(p.name)}" loading="lazy" data-file="${esc(file)}" onerror="nextPhoto(this)">` : ""}</div>
+    <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price"><span>${esc(p.pack)}</span><strong>₹${p.price}</strong></div>
+    ${bag[idOf(p)] ? stepper(p) : `<button class="btn" data-id="${esc(idOf(p))}" data-d="1">+ Add to Bag</button>`}
+    <button class="btn alt" data-buy="${esc(idOf(p))}">Order on WhatsApp</button></div></article>`;
+  }).join("");
+}
+
+function renderBag() {
+  const list = chosen();
+  $("count").textContent = list.reduce((n, p) => n + bag[idOf(p)], 0);
+  $("total").textContent = "₹" + list.reduce((t, p) => t + p.price * bag[idOf(p)], 0);
+  $("confirm").disabled = !list.length;
+  $("lines").innerHTML = list.map(p => `<div class="line"><div><b>${esc(p.name)}</b><br>${esc(p.pack)} · ₹${p.price * bag[idOf(p)]}</div>${stepper(p)}</div>`).join("") || "<p>Your bag is empty. Add something tasty from the menu.</p>";
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const { go, range: r, id, d, buy } = b.dataset;
+  if (go || r) {
+    range = go || r; $("search").value = ""; renderGrid();
+    if (go) $("menu").scrollIntoView();
+  } else if (id) {
+    const inBag = $("bag").contains(b);
+    bag[id] = (bag[id] || 0) + Number(d);
+    if (bag[id] <= 0) delete bag[id];
+    try { localStorage.setItem("jaanuBag", JSON.stringify(bag)); } catch (x) {}
+    renderGrid(); renderBag();
+    const same = [...(inBag ? $("bag") : $("grid")).querySelectorAll("[data-id]")].find(x => x.dataset.id === id && x.dataset.d === "1");
+    (same || (inBag ? $("close") : null))?.focus({ preventScroll: true });
+  } else if (buy) {
+    const p = items.find(x => idOf(x) === buy);
+    send([[p, bag[buy] || 1]]);
+  } else if (b.id === "open") $("bag").showModal();
+  else if (b.id === "close") $("bag").close();
+  else if (b.id === "confirm") send(chosen().map(p => [p, bag[idOf(p)]]));
+  else if (b.id === "retry") load();
+});
+$("search").addEventListener("input", renderGrid);
+$("bag").addEventListener("click", e => { if (e.target === $("bag")) $("bag").close(); });
+
+async function load() {
+  $("state").hidden = false;
+  $("state").innerHTML = '<div class="spin"></div>Loading the menu…';
+  try {
+    const res = await fetch(CSV_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    items = toItems(await res.text());
+    if (!items.length) { $("state").textContent = "No items are available right now. Please check back soon."; return; }
+    renderGrid(); renderBag();
+  } catch (e) {
+    $("state").innerHTML = `<p>The menu could not load. Check your connection and try again, or message us using the WhatsApp button below.</p><button class="btn" id="retry">Try again</button>`;
+  }
+}
+renderGrid(); renderBag(); load();
 </script>
+</body>
+</html>
